@@ -1,0 +1,466 @@
+/* ===== GERAL ===== */
+/* Cores usadas: creme #fff6e2 | vinho #5c1a1a | azul #bbd5ee */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #bbd5ee;
+    color: #5c1a1a;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+a {
+    color: #5c1a1a;
+    font-weight: bold;
+}
+
+
+
+/* Todas as seções viram "cartões" creme */
+section {
+    background-color: #fff6e2;
+    margin: 10px;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ===== TOPO E MENU ===== */
+.topo-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#titulo-a {
+  font-family: "Pinyon Script", cursive;
+  font-size: 70px;
+  font-style: italic;
+  transform: translateY(20px);
+  z-index: 1;
+  margin-left: 20px;
+
+}
+
+.navegacao {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 18px;
+    padding-right: 90px;
+}
+
+.navegacao a {
+    text-decoration: none;
+}
+
+.navegacao a:hover {
+    text-decoration: underline;
+    color: #722121;
+}
+
+/* faixa listrada (azul e creme). height = altura da faixa | 40px = largura de cada listra */
+.listras {
+    height: 150px;
+    margin: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        #fff6e2 0px,
+        #fff6e2 40px,
+        #bbd5ee 40px,
+        #bbd5ee 80px
+    );
+}
+
+
+/* ===== HERO ===== */
+#hero {
+    min-height:  auto;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 30px; /* Respiro em volta do cartão principal */
+    position: relative;
+}
+
+/* esse bloco guarda texto + foto */
+.hero-conteudo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-texto {
+    flex: 1;
+}
+
+.hero-texto h1 {
+    margin-bottom: 15px;
+}
+
+.hero-texto p {
+    margin-bottom: 20px;
+}
+
+/* Botão e cursor */
+#btn-projetos {
+    position: relative;
+    background-color: #5c1a1a;
+    color: #fff6e2;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#btn-projetos:hover {
+    background-color: #722121;
+}
+
+#cursor {
+    width: 30px;
+    position: absolute;
+    bottom: -12px;
+    right: -10px;
+    pointer-events: none;
+}
+
+/* elementos e foto principal */
+.hero-imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.moldura-foto {
+    position: relative;
+    height: 72vh;        
+    max-height: 620px;   
+    min-height: 360px;   
+    aspect-ratio: 3 / 4; 
+    width: auto;
+    margin: 0 auto;
+}
+
+.foto-perfil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+
+    /* Recorte interno para encaixar no vão da moldura: ellipse(larguraX alturaY at posX posY) */
+    clip-path: ellipse(47% 66% at 50% 45%);
+
+    /* Posição e zoom do rosto: translate(X, Y) e scale(zoom) */
+    transform: translate(2%, 4%) scale(0.69);
+    transform-origin: center;
+}
+
+.imagem-moldura {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 3;     /* serve para ajustar as camadas */
+
+}
+
+.btn-red {
+    position: fixed;
+    bottom: -10px;
+    right: 20px;
+    width: 8%;
+    z-index: 1;
+
+}
+
+.canto {
+    position: absolute;
+    top:0;
+    left: 0;
+    pointer-events: none;
+}
+
+.canto img {
+    width: 220px; 
+    display: block;
+}
+
+
+/* ===== PROJETOS ===== */
+.escondido {
+    display: none;
+}
+
+/* Quando o JavaScript mostra a seção, ela ganha a classe "aparecer" */
+.aparecer {
+    display: block;
+    animation: surgir 1s;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        margin-top: 80px;
+    }
+    to {
+        opacity: 1;
+        margin-top: 10px;
+    }
+}
+
+.container-projetos {
+    display: flex;
+    gap: 20px;
+}
+
+.thumbnail {
+    flex: 1;
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.thumbnail:hover {
+    background-color: #bbd5ee;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background-color: #bbd5ee;
+}
+
+.thumbnail p {
+    margin-bottom: 10px;
+}
+
+
+/* ===== SOBRE MIM ===== */
+#sobre {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.sobre-foto img {
+    width: 450px;
+}
+
+.sobre-texto h2 {
+    text-align: left;
+}
+
+.sobre-texto span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.sobre-detalhes {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* seção só com as colunas, sem cartão próprio de fundo */
+section.sobre-detalhes {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0 30px;
+}
+
+.coluna-detalhe {
+    flex: 1;
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    border-top: 6px solid #bbd5ee;
+}
+
+.coluna-detalhe h3 {
+    margin-bottom: 10px;
+}
+
+
+/* ===== REDES SOCIAIS ===== */
+#redes {
+    text-align: center;
+    position: relative;
+}
+
+#redes a {
+    display: inline-block;
+    color: #fff6e2;
+    text-decoration: none;
+}
+
+.btn-redes{
+    display: inline-block;
+    background-color: #5c1a1a;
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin: 5px;
+}
+.btn-redes:hover {
+    background-color: #722121;
+    
+}
+
+.passaros {
+    position: absolute;
+    width: 170px;
+    bottom: 51px;
+    left: calc(38% - 251px); /* Posiciona logo à esquerda do botão LinkedIn */
+    pointer-events: none;
+}
+
+
+
+/* ===== INTERESSES ===== */
+#interesses h3 {
+    margin-bottom: 10px;
+}
+
+#interesses {
+    position: relative;
+}
+.galeria {
+    display: flex;
+    gap: 10px;
+}
+
+.galeria img {
+    width: 25%;
+    border-radius: 10px;
+    background-color: #bbd5ee;
+}
+
+.disco {
+    position: absolute;
+    width: 120px;
+    bottom: 90%;
+    left: calc(38% - 251px); /* Posiciona logo à esquerda do botão LinkedIn */
+    pointer-events: none;
+    transform: rotate(-10deg);
+    
+}
+
+/* ===== CONTATO ===== */
+#contato {
+    text-align: center;
+}
+
+#contato p {
+    margin-bottom: 15px;
+}
+
+
+/* ===== BOTAO IMPRIMIR ===== */
+.btn-imprimir {
+    background-color: #5c1a1a;
+    color: #fff6e2;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-imprimir:hover {
+    background-color: #722121;
+}
+
+
+/* ===== RODAPÉ ==== */
+.rodape {
+    background-color: #5c1a1a;
+    color: #fff6e2;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+
+/* ==== RESPONSIVO (celular e tela pequena) ===== */
+@media (max-width: 700px) {
+
+    .topo-menu {
+        justify-content: center;
+        text-align: center;
+    }
+
+    #titulo-a {
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    .hero-conteudo,
+    #sobre,
+    .container-projetos,
+    .sobre-detalhes,
+    .galeria {
+        flex-direction: column;
+    }
+
+    #hero {
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+    .moldura-foto {
+        height: 45vh;
+        min-height: 280px;
+    }
+
+    .sobre-foto {
+        text-align: center;
+    }
+
+    .galeria img {
+        width: 100%;
+    }
+
+    section {
+        padding: 25px 15px;
+    }
+}
